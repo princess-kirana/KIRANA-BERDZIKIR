@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kirana Berdzikir</title>
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Berdzikir">
+<meta name="description" content="Game roulette dzikir: putar roda, dapatkan bacaan dzikir, dan hitung dengan tasbih digital.">
+<style>
+:root{--bg:#0f2a24;--bg2:#143a31;--card:#1a4a3e;--ink:#f6efdc;--mut:#a9c4ba;--gold:#e8b84a;--gold2:#c99428;--ok:#4fbf8b;--warn:#e07a5f;--inp:#0f2a24;--line:#2f6a59;--gb:#e8b84a;--gb2:#c99428;}
+[data-theme="light"]{--bg:#f7f1e1;--bg2:#efe6cc;--card:#e4d9b8;--ink:#17352c;--mut:#4f6b61;--inp:#fffaf0;--line:#b9a975;--gold:#8f5f0c;--gold2:#8a5f12;--ok:#2f9e6f;--warn:#d9674a;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+body{background:radial-gradient(ellipse at top,var(--bg2),var(--bg) 70%);padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px);max-width:480px;margin:0 auto}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;text-align:center;margin:18px 0 2px;letter-spacing:.5px;color:var(--gold)}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px;font-size:.95rem}
+.stats{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.stats div{background:var(--card);border-radius:10px;padding:6px 12px;font-size:.85rem;color:var(--mut)}
+.stats b{color:var(--ink);font-size:1rem}
+.stats .lv{background:var(--gb);color:#2b1d00}.stats .lv b{color:#2b1d00;font-size:1.1rem}
+.stats{flex-wrap:wrap}
+.lvbar{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin:0 auto 12px;max-width:360px}.lvbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gb2),var(--gb));transition:width .4s}
+.info h3{font-family:Georgia,serif;color:var(--gold);margin:16px 0 6px;font-size:1.1rem}.info p,.info li{color:var(--mut);line-height:1.55;font-size:.95rem;margin:0 0 8px}.info ul{padding-left:18px;margin:0}.info q{color:var(--ink)}
+.gelar{text-align:center;color:var(--gold);font-family:Georgia,serif;margin:0 0 8px}
+.daily{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 14px;margin:0 auto 16px;max-width:360px}
+.daily>div{display:grid;text-align:center;flex:1}.daily b{font-size:1.25rem}.daily span{color:var(--mut);font-size:.75rem}
+.daily .dctl{display:flex;flex:none;gap:6px}.dctl button{padding:6px 12px;font-size:1.1rem;background:var(--bg2)}
+.art{color:var(--ink);text-align:center;font-style:italic;line-height:1.5;margin:4px 0 8px;font-size:.95rem}
+.ar.long{font-size:1.3rem;line-height:2.1}
+.fld{display:grid;gap:4px;margin:10px 0;color:var(--mut);font-size:.9rem}
+.chk{display:flex;gap:10px;align-items:center;margin:10px 0;color:var(--ink)}.chk input{width:22px;height:22px}
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(ellipse at top,#1f5a4a,#0b1f1a 75%);transition:opacity .5s,visibility .5s}
+#splash.out{opacity:0;visibility:hidden}
+#splash img{width:min(86vw,52vh,420px);height:auto;aspect-ratio:1;filter:drop-shadow(0 12px 24px #0009);animation:pop .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+#splash .go{font-size:1.25rem;font-weight:800;padding:15px 40px;background:linear-gradient(180deg,#e8b84a,#c99428);color:#2b1d00;box-shadow:0 4px 0 #8a6416;animation:pulse 1.8s ease-in-out infinite}
+#splash .go:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6416}
+#splash p{margin:0;color:#a9c4ba;font-size:.85rem;text-align:center}#splash p b{color:#e8b84a}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#splash img,#splash .go{animation:none}#splash{transition:none}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.credit{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0 0}.credit b{color:var(--gold)}
+.wheelwrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
+canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid var(--ink);filter:drop-shadow(0 2px 3px #0008);z-index:2}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;color:var(--ink);background:var(--card)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.spin{display:block;margin:18px auto 8px;width:100%;max-width:300px;padding:16px;font-size:1.2rem;font-weight:700;background:linear-gradient(180deg,var(--gb),var(--gb2));color:#2b1d00;box-shadow:0 4px 0 #8a6416}
+.spin:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6416}
+.spin:disabled{opacity:.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 14px}
+.row button{font-size:.9rem;padding:9px 14px}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.legend li{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:10px;padding:8px 12px;font-size:.95rem}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff}
+.legend .n{flex:1}.legend .c{color:var(--gold);font-weight:700}
+.legend li.hl{outline:2px solid var(--gold)}
+/* modal */
+.ov{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.on{display:flex}
+.sheet{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg2);border-radius:22px 22px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 20px);border-top:3px solid var(--gold);animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.res-n{font-family:Georgia,serif;font-size:1.6rem;margin:0;text-align:center}
+.ar{font-family:"Amiri","Traditional Arabic","Scheherazade New",serif;font-size:1.9rem;text-align:center;direction:rtl;margin:10px 0;color:var(--gold);line-height:1.8}
+.badge{display:block;width:max-content;margin:8px auto;background:var(--gb);color:#2b1d00;font-weight:800;border-radius:999px;padding:6px 18px;font-size:1.1rem}
+.ket{color:var(--mut);text-align:center;line-height:1.5;margin:8px 0 14px}
+.tasbih{display:block;width:150px;height:150px;border-radius:50%;margin:6px auto 4px;background:radial-gradient(circle at 35% 30%,#2f7a63,#164236);border:4px solid var(--gold);font-size:2.6rem;font-weight:800;color:#f6efdc}
+.tasbih:active{transform:scale(.96)}
+.hint{text-align:center;color:var(--mut);font-size:.85rem;margin:0 0 14px}
+.q{text-align:center;font-weight:700;margin:10px 0}
+.choices{display:grid;gap:8px}
+.choices .yes{background:var(--ok);color:#06281b;font-weight:700}
+.choices .no{background:var(--card)}
+.choices .chg{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+/* edit */
+.item{background:var(--card);border-radius:12px;padding:12px;margin-bottom:10px;display:grid;gap:6px}
+.item .top{display:grid;grid-template-columns:1fr 78px;gap:6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:9px}
+textarea{resize:vertical;min-height:52px}
+.del{background:var(--warn);color:#2a0a00;padding:8px;font-size:.85rem;justify-self:end}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}}
+</style>
+</head>
+<body>
+<div id="splash" role="dialog" aria-label="Selamat datang">
+  <img src="splash.webp" alt="Kirana Berdzikir" width="720" height="720">
+  <button class="go" id="goBtn">Mulai Berdzikir</button>
+  <p>Game ini dibuat oleh <b>KIRANA CANTIK</b></p>
+</div>
+<h1>Kirana Berdzikir</h1>
+<p class="sub">Putar roda, baca dzikirnya, raih ketenangan.</p>
+<div class="stats"><div class="lv">Level <b id="sLv">1</b></div><div>Putaran <b id="sSpin">0</b></div><div>Dzikir selesai <b id="sDone">0</b></div><div>Total bacaan <b id="sTotal">0</b></div></div>
+<p class="gelar" id="gelar"></p>
+<div class="lvbar" title="Progres level"><i id="lvFill"></i></div>
+
+<div class="daily"><div><b id="dTxt">0/3</b><span>Target hari ini</span></div><div><b id="stk">0</b><span>Streak hari</span></div><div class="dctl"><button id="dMin" aria-label="Kurangi target">−</button><button id="dPlus" aria-label="Tambah target">+</button></div></div>
+
+<div class="wheelwrap"><div class="pointer"></div><canvas id="cv" aria-label="Roda dzikir"></canvas></div>
+<button class="spin" id="spinBtn">PUTAR</button>
+<div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
+<ul class="legend" id="legend"></ul>
+<p class="credit">Game ini dibuat oleh <b>KIRANA CANTIK</b></p>
+
+<div class="ov" id="resOv"><div class="sheet" role="dialog" aria-modal="true">
+  <p class="res-n" id="rName"></p>
+  <div class="ar" id="rAr"></div>
+  <p class="art" id="rArt"></p>
+  <span class="badge" id="rCount"></span>
+  <p class="ket" id="rKet"></p>
+  <button class="tasbih" id="tas">0</button>
+  <p class="hint">Ketuk tasbih untuk menghitung bacaan</p>
+  <p class="q">Sudah membaca?</p>
+  <div class="choices">
+    <button class="yes" id="bYes">Ya, sudah. Lanjut</button>
+    <button class="no" id="bNo">Belum</button>
+    <button class="chg" id="bChg">Ganti yang lain</button>
+  </div>
+</div></div>
+
+<div class="ov" id="edOv"><div class="sheet" role="dialog" aria-modal="true">
+  <p class="res-n">Edit daftar dzikir</p>
+  <p class="ket">Ubah nama, jumlah, dan keterangan. Roda mengikuti jumlah item.</p>
+  <div id="edList"></div>
+  <div class="choices">
+    <button class="no" id="addBtn">Tambah dzikir</button>
+    <button class="yes" id="saveBtn">Simpan</button>
+    <button class="chg" id="resetBtn">Kembalikan ke awal</button>
+  </div>
+</div></div>
+<div class="ov" id="inOv"><div class="sheet info" role="dialog" aria-modal="true">
+  <p class="res-n">Tentang Kirana Berdzikir</p>
+  <p class="ket">Game ini dibuat oleh <b style="color:var(--gold)">KIRANA CANTIK</b> agar berdzikir terasa seru dan rutin dilakukan.</p>
+  <h3>Cara bermain</h3>
+  <ul><li>Tekan PUTAR, lalu baca dzikir yang keluar sesuai jumlahnya.</li><li>Pilih "Ya, sudah" setelah selesai membaca. Level bertambah 1, tanpa batas selama kamu terus bermain.</li><li>Pilih "Ganti yang lain" jika ingin dzikir berbeda.</li><li>Capai target harian untuk menjaga streak. Atur targetnya dengan tombol − dan +.</li><li>Naikkan level untuk membuka gelar baru.</li></ul>
+  <h3>Keutamaan berdzikir</h3>
+  <ul><li>Allah berfirman bahwa dengan mengingat-Nya hati menjadi tenteram (QS. Ar-Ra'd: 28).</li><li>Allah memerintahkan: ingatlah Aku, maka Aku akan mengingatmu (QS. Al-Baqarah: 152).</li><li>Orang beriman diperintahkan banyak berdzikir kepada Allah (QS. Al-Ahzab: 41).</li><li>Dzikir melatih hati agar selalu ingat dan bersyukur dalam setiap keadaan.</li></ul>
+  <h3>Saran dari Kirana</h3>
+  <ul><li>Baca pelan dan hadirkan hati, jumlah bukan satu-satunya tujuan.</li><li>Mainkan setiap pagi dan sore, misalnya usai shalat.</li><li>Tambahkan dzikir favoritmu lewat tombol Edit dzikir.</li><li>Ajak keluarga atau teman ikut bermain dan saling mengingatkan.</li><li>Pelajari arti bacaan dari guru atau sumber yang terpercaya.</li></ul>
+  <div class="choices" style="margin-top:14px"><button class="yes" id="inClose">Tutup</button></div>
+</div></div>
+<div class="ov" id="remOv"><div class="sheet" role="dialog" aria-modal="true">
+  <p class="res-n">Pengingat dzikir</p>
+  <p class="ket">Atur waktu dzikir pagi dan sore. Unduh file kalender agar pengingat tetap bunyi walau game tidak dibuka.</p>
+  <label class="fld">Waktu pagi<input type="time" id="tAm"></label>
+  <label class="fld">Waktu sore<input type="time" id="tPm"></label>
+  <label class="chk"><input type="checkbox" id="tOn"> Tampilkan notifikasi saat game terbuka</label>
+  <div class="choices">
+    <button class="no" id="icsBtn">Unduh pengingat kalender (.ics)</button>
+    <button class="yes" id="remSave">Simpan</button>
+    <button class="chg" id="remClose">Tutup</button>
+  </div>
+</div></div>
+<canvas id="cf" aria-hidden="true"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+const DEFAULTS=[
+{n:"Surat Al-Ikhlas",c:10,a:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",t:"Katakanlah, Dialah Allah Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan. Tidak ada satu pun yang setara dengan-Nya.",k:"Surat pendek tentang keesaan Allah. Baca dengan tenang dan hadirkan hati."},
+{n:"Ayat Kursi",c:3,a:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",t:"Arti ringkas: Allah, tidak ada tuhan selain Dia, Yang Maha Hidup dan terus mengurus makhluk-Nya. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang di langit dan di bumi. Ilmu-Nya meliputi segala sesuatu, dan Dia Maha Tinggi lagi Maha Agung.",k:"Al-Baqarah ayat 255. Ayat agung tentang kebesaran Allah."},
+{n:"Istighfar",c:33,a:"أَسْتَغْفِرُ اللَّهَ",t:"Aku memohon ampun kepada Allah.",k:"Dibaca: Astaghfirullah. Pengingat untuk selalu kembali kepada Allah."},
+{n:"Shalawat Nabi",c:10,a:"اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ",t:"Ya Allah, limpahkan shalawat kepada junjungan kami, Nabi Muhammad.",k:"Dibaca: Allahumma shalli 'ala sayyidina Muhammad."},
+{n:"Subhanallah",c:33,a:"سُبْحَانَ اللَّهِ",t:"Maha Suci Allah.",k:"Ungkapan mensucikan Allah dan kagum atas ciptaan-Nya."},
+{n:"Alhamdulillah",c:33,a:"الْحَمْدُ لِلَّهِ",t:"Segala puji bagi Allah.",k:"Ungkapan syukur atas segala nikmat."},
+{n:"Allahu Akbar",c:33,a:"اللَّهُ أَكْبَرُ",t:"Allah Maha Besar.",k:"Pengingat bahwa Allah lebih besar dari semua urusan kita."},
+{n:"Laa ilaha illallah",c:100,a:"لَا إِلَٰهَ إِلَّا اللَّهُ",t:"Tidak ada tuhan yang berhak disembah selain Allah.",k:"Kalimat tauhid, inti dari dzikir."}
+];
+const COLORS=["#c0392b","#d68910","#1e8449","#2874a6","#7d3c98","#b9770e","#117a65","#a93226","#2e4053","#af601a"];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let items=store.get("kb_items2",DEFAULTS), stats=store.get("kb_stats",{spin:0,done:0,total:0}), sound=store.get("kb_snd",true);
+let rot=0, spinning=false, cur=-1, count=0, draft=[];
+const cv=$("cv"), ctx=cv.getContext("2d");
+const TAU=Math.PI*2;
+
+function fit(){const s=cv.clientWidth,d=window.devicePixelRatio||1;cv.width=cv.height=s*d;ctx.setTransform(d,0,0,d,0,0);draw()}
+function draw(){
+  const s=cv.clientWidth,r=s/2-6,seg=TAU/items.length;
+  ctx.clearRect(0,0,s,s);ctx.save();ctx.translate(s/2,s/2);
+  ctx.beginPath();ctx.arc(0,0,r+5,0,TAU);ctx.fillStyle="#e8b84a";ctx.fill();
+  ctx.rotate(rot);
+  items.forEach((it,i)=>{
+    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,i*seg,(i+1)*seg);ctx.closePath();
+    ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();ctx.strokeStyle="#f6efdc";ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.rotate(i*seg+seg/2);ctx.fillStyle="#fff";ctx.font="bold "+Math.max(18,r*.17)+"px Georgia,serif";
+    ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillText(i+1,r-16,0);ctx.restore();
+  });
+  ctx.restore();
+  ctx.save();ctx.translate(s/2,s/2);ctx.beginPath();ctx.arc(0,0,r*.16,0,TAU);ctx.fillStyle="#f6efdc";ctx.fill();
+  ctx.fillStyle="#0f2a24";ctx.font="bold "+r*.1+"px Georgia,serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("KB",0,1);ctx.restore();
+}
+function legend(){
+  $("legend").innerHTML="";
+  items.forEach((it,i)=>{
+    const li=document.createElement("li");if(i===cur)li.className="hl";
+    li.innerHTML='<span class="dot" style="background:'+COLORS[i%COLORS.length]+'">'+(i+1)+'</span><span class="n"></span><span class="c">'+it.c+'×</span>';
+    li.querySelector(".n").textContent=it.n;$("legend").appendChild(li);
+  });
+}
+function lvl(){return stats.done+1}
+function stat(){$("sLv").textContent=lvl();$("gelar").textContent="Gelar: "+title(lvl());renderDaily();$("lvFill").style.width=Math.min(100,(stats.total%100))+"%";$("sSpin").textContent=stats.spin;$("sDone").textContent=stats.done;$("sTotal").textContent=stats.total;store.set("kb_stats",stats)}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+function beep(f,d){if(!sound)return;try{const a=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+function spin(exclude){
+  if(spinning||items.length<1)return;
+  spinning=true;$("spinBtn").disabled=true;
+  const n=items.length,seg=TAU/n;
+  let pool=items.map((_,i)=>i).filter(i=>i!==exclude);if(!pool.length)pool=[0];
+  const t=pool[Math.floor(Math.random()*pool.length)];
+  const jitter=(Math.random()-.5)*seg*.7;
+  const target=1.5*Math.PI-(t+.5)*seg+jitter;
+  const delta=(((target-rot)%TAU)+TAU)%TAU+TAU*(5+Math.floor(Math.random()*3));
+  const start=rot,dur=4600,t0=performance.now();let lastTick=-1;
+  (function f(now){
+    const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);
+    rot=start+delta*e;draw();
+    const tk=Math.floor(((1.5*Math.PI-rot)%TAU+TAU)%TAU/seg);if(tk!==lastTick){lastTick=tk;beep(520,.03)}
+    if(p<1)requestAnimationFrame(f);else{spinning=false;$("spinBtn").disabled=false;stats.spin++;stat();vib(60);beep(880,.25);show(t)}
+  })(t0);
+}
+function show(i){
+  cur=i;count=0;const it=items[i];legend();
+  $("rName").textContent=(i+1)+". "+it.n;
+  $("rAr").textContent=it.a||"";$("rAr").style.display=it.a?"block":"none";$("rAr").classList.toggle("long",(it.a||"").length>60);$("rArt").textContent=it.t||"";$("rArt").style.display=it.t?"block":"none";
+  $("rCount").textContent="Baca "+it.c+"×";
+  $("rKet").textContent=it.k||"";$("rKet").style.display=it.k?"block":"none";
+  $("tas").textContent="0 / "+it.c;
+  $("resOv").classList.add("on");
+}
+$("tas").onclick=()=>{
+  const it=items[cur];count++;vib(15);beep(660,.04);
+  $("tas").textContent=count+" / "+it.c;
+  if(count===it.c){toast("Target tercapai, alhamdulillah");vib([60,40,60]);beep(990,.3)}
+};
+$("bYes").onclick=()=>{const oldT=title(lvl());stats.done++;stats.total+=items[cur].c;markDaily();stat();$("resOv").classList.remove("on");vib([60,40,60]);beep(990,.3);levelUp(oldT)};
+$("bNo").onclick=()=>toast("Silakan baca dulu, kami tunggu");
+$("bChg").onclick=()=>{const ex=cur;$("resOv").classList.remove("on");setTimeout(()=>spin(ex),250)};
+$("spinBtn").onclick=()=>spin(-1);
+
+/* edit */
+function renderEd(){
+  const box=$("edList");box.innerHTML="";
+  draft.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="item";
+    d.innerHTML='<div class="top"><input aria-label="Nama dzikir" placeholder="Nama dzikir"><input aria-label="Jumlah" type="number" min="1" placeholder="Jumlah"></div><textarea aria-label="Tulisan Arab" placeholder="Tulisan Arab (opsional)" dir="rtl"></textarea><textarea aria-label="Arti" placeholder="Arti atau terjemah (opsional)"></textarea><textarea aria-label="Keterangan" placeholder="Keterangan"></textarea><button class="del">Hapus</button>';
+    const [n,c]=d.querySelectorAll(".top input"),[ar,t,k]=d.querySelectorAll("textarea"),del=d.querySelector(".del");
+    n.value=it.n;c.value=it.c;ar.value=it.a||"";t.value=it.t||"";k.value=it.k||"";
+    n.oninput=()=>it.n=n.value;c.oninput=()=>it.c=Math.max(1,parseInt(c.value)||1);ar.oninput=()=>it.a=ar.value;t.oninput=()=>it.t=t.value;k.oninput=()=>it.k=k.value;
+    del.onclick=()=>{if(draft.length<=2)return toast("Minimal 2 dzikir");draft.splice(i,1);renderEd()};
+    box.appendChild(d);
+  });
+}
+$("editBtn").onclick=()=>{if(spinning)return;draft=JSON.parse(JSON.stringify(items));renderEd();$("edOv").classList.add("on")};
+$("addBtn").onclick=()=>{if(draft.length>=12)return toast("Maksimal 12 dzikir");draft.push({n:"",c:10,a:"",t:"",k:""});renderEd();$("edList").lastChild.scrollIntoView({behavior:"smooth"})};
+$("saveBtn").onclick=()=>{
+  if(draft.some(x=>!x.n.trim()))return toast("Nama dzikir tidak boleh kosong");
+  items=draft.map(x=>({n:x.n.trim(),c:x.c||1,a:x.a||"",t:x.t||"",k:x.k||""}));store.set("kb_items2",items);cur=-1;
+  $("edOv").classList.remove("on");draw();legend();toast("Tersimpan");
+};
+$("resetBtn").onclick=()=>{draft=JSON.parse(JSON.stringify(DEFAULTS));renderEd();toast("Daftar awal dimuat. Tekan Simpan")};
+$("infoBtn").onclick=()=>$("inOv").classList.add("on");$("inClose").onclick=()=>$("inOv").classList.remove("on");$("inOv").onclick=e=>{if(e.target===$("inOv"))$("inOv").classList.remove("on")};
+$("sndBtn").onclick=()=>{sound=!sound;store.set("kb_snd",sound);$("sndBtn").textContent="Suara: "+(sound?"nyala":"mati")};
+$("sndBtn").textContent="Suara: "+(sound?"nyala":"mati");
+$("edOv").onclick=e=>{if(e.target===$("edOv"))$("edOv").classList.remove("on")};
+
+
+/* gelar */
+const TITLES=[[1,"Pemula"],[3,"Penyimak"],[6,"Istiqomah"],[10,"Pecinta Dzikir"],[15,"Hamba Tenang"],[20,"Ahli Dzikir"],[30,"Cahaya Kirana"],[50,"Kirana Sejati"],[100,"Sahabat Dzikir"]];
+function title(l){let t=TITLES[0][1];for(const [m,n] of TITLES)if(l>=m)t=n;return t}
+
+/* target harian + streak */
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>key(new Date()),yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return key(d)};
+let daily=store.get("kb_daily",{d:"",n:0,target:3}), streak=store.get("kb_streak",{last:"",n:0});
+function renderDaily(){
+  const n=daily.d===today()?daily.n:0;
+  $("dTxt").textContent=n+"/"+daily.target;
+  $("stk").textContent=(streak.last===today()||streak.last===yest())?streak.n:0;
+}
+function markDaily(){
+  if(daily.d!==today()){daily.d=today();daily.n=0}
+  daily.n++;
+  if(daily.n>=daily.target&&streak.last!==today()){
+    streak.n=streak.last===yest()?streak.n+1:1;streak.last=today();
+    setTimeout(()=>toast("Target harian tercapai! Streak "+streak.n+" hari"),2200);
+  }
+  store.set("kb_daily",daily);store.set("kb_streak",streak);
+}
+$("dMin").onclick=()=>{daily.target=Math.max(1,daily.target-1);store.set("kb_daily",daily);renderDaily()};
+$("dPlus").onclick=()=>{daily.target=Math.min(20,daily.target+1);store.set("kb_daily",daily);renderDaily()};
+
+/* bagikan */
+$("shBtn").onclick=async()=>{
+  const link=/^https?:/.test(location.href)?" "+location.href:"";
+  const txt="Aku sudah Level "+lvl()+" ("+title(lvl())+") di Kirana Berdzikir, streak "+$("stk").textContent+" hari. Yuk berdzikir bersama!"+link;
+  try{if(navigator.share){await navigator.share({title:"Kirana Berdzikir",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+  try{await navigator.clipboard.writeText(txt);toast("Teks disalin, tinggal tempel")}catch(e){prompt("Salin teks ini:",txt)}
+};
+
+/* pengingat */
+let rem=store.get("kb_rem",{on:false,am:"05:30",pm:"17:00"}),lastFire="";
+$("remBtn").onclick=()=>{$("tAm").value=rem.am;$("tPm").value=rem.pm;$("tOn").checked=rem.on;$("remOv").classList.add("on")};
+$("remClose").onclick=()=>$("remOv").classList.remove("on");
+$("remOv").onclick=e=>{if(e.target===$("remOv"))$("remOv").classList.remove("on")};
+$("remSave").onclick=async()=>{
+  rem={on:$("tOn").checked,am:$("tAm").value||"05:30",pm:$("tPm").value||"17:00"};store.set("kb_rem",rem);
+  if(rem.on&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}
+  $("remOv").classList.remove("on");toast("Pengingat disimpan");
+};
+$("icsBtn").onclick=()=>{
+  const am=$("tAm").value||"05:30",pm=$("tPm").value||"17:00",d=today().replace(/-/g,"");
+  const ev=(id,nm,t)=>["BEGIN:VEVENT","UID:kirana-"+id+"@berdzikir","DTSTAMP:"+d+"T000000","DTSTART:"+d+"T"+t.replace(":","")+"00","DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:"+nm,"DESCRIPTION:Waktunya putar roda dan berdzikir di Kirana Berdzikir.","BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Waktunya berdzikir","END:VALARM","END:VEVENT"];
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Kirana Berdzikir//ID","CALSCALE:GREGORIAN",...ev("pagi","Dzikir pagi (Kirana Berdzikir)",am),...ev("sore","Dzikir sore (Kirana Berdzikir)",pm),"END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));a.download="pengingat-kirana-berdzikir.ics";document.body.appendChild(a);a.click();a.remove();toast("File kalender diunduh");
+};
+setInterval(()=>{
+  if(!rem.on)return;
+  const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  if((hm===rem.am||hm===rem.pm)&&lastFire!==today()+hm){
+    lastFire=today()+hm;toast("Waktunya berdzikir. Ayo putar rodanya!");beep(740,.4);
+    try{if("Notification" in window&&Notification.permission==="granted")new Notification("Kirana Berdzikir",{body:"Waktunya berdzikir. Ayo putar rodanya!"})}catch(e){}
+  }
+},20000);
+
+
+/* animasi naik level */
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){
+  if(RM)return;
+  const c=$("cf"),x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,cols=COLORS.concat(["#e8b84a","#f6efdc"]);
+  const P=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*80,y:H*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function f(now){
+    const e=now-t0;x.clearRect(0,0,W,H);
+    P.forEach(q=>{q.vy+=.45;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.r+=q.vr;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.globalAlpha=Math.max(0,1-e/2400);x.fillStyle=q.c;x.fillRect(-q.s/2,-q.s/4,q.s,q.s/2);x.restore()});
+    if(e<2400)requestAnimationFrame(f);else x.clearRect(0,0,W,H);
+  })(t0);
+}
+function levelUp(oldT){
+  confetti();const t=title(lvl());
+  toast(t!==oldT?"Level "+lvl()+"! Gelar baru: "+t:"Naik ke Level "+lvl()+"! Barakallah");
+}
+
+/* tema */
+let theme=store.get("kb_theme",(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark");
+function applyTheme(){document.documentElement.setAttribute("data-theme",theme);$("themeBtn").textContent="Tema: "+(theme==="light"?"terang":"gelap")}
+$("themeBtn").onclick=()=>{theme=theme==="light"?"dark":"light";store.set("kb_theme",theme);applyTheme()};
+applyTheme();
+/* layar pembuka + PWA */
+$("goBtn").onclick=()=>{beep(660,.08);$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),600)};
+$("goBtn").focus();
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+window.addEventListener("resize",fit);
+stat();legend();fit();
+</script>
+</body>
+</html>
