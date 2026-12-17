@@ -44,6 +44,14 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;te
 #splash p{margin:0;color:#a9c4ba;font-size:.85rem;text-align:center}#splash p b{color:#e8b84a}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#splash img,#splash .go{animation:none}#splash{transition:none}}
+.tabs{display:flex;gap:6px;margin:0 0 14px}.tabs button{flex:1;padding:10px 4px;font-size:.95rem}
+.tabs button[aria-selected="true"]{background:var(--gb);color:#2b1d00;font-weight:700}
+.srow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px}
+.srow:disabled{opacity:.45;cursor:default}.srow .n{flex:1}.srow .c{color:var(--gold);font-size:.85rem;font-weight:600}
+.qtxt{direction:rtl;text-align:right;line-height:2.3;font-family:"Amiri","Traditional Arabic","Scheherazade New",serif;margin:12px 0;padding:6px}
+.am{display:inline-block;direction:ltr;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:.55em;margin:0 4px;font-family:system-ui,sans-serif}
+.fs{display:flex;gap:8px;justify-content:center}.fs button{padding:6px 16px}
+.doa{background:var(--card);border-radius:12px;margin-bottom:8px;padding:12px 14px}.doa summary{cursor:pointer;font-weight:600}.doa .ar{font-size:1.5rem;line-height:2}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .credit{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0 0}.credit b{color:var(--gold)}
 .wheelwrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
@@ -97,7 +105,8 @@ textarea{resize:vertical;min-height:52px}
 </div>
 <h1>Kirana Berdzikir</h1>
 <p class="sub">Putar roda, baca dzikirnya, raih ketenangan.</p>
-<div class="stats"><div class="lv">Level <b id="sLv">1</b></div><div>Putaran <b id="sSpin">0</b></div><div>Dzikir selesai <b id="sDone">0</b></div><div>Total bacaan <b id="sTotal">0</b></div></div>
+<nav class="tabs" aria-label="Menu"><button id="tWheel" aria-selected="true">Roda</button><button id="tNgaji" aria-selected="false">Ngaji</button><button id="tDoa" aria-selected="false">Doa</button></nav>
+<div id="vWheel"><div class="stats"><div class="lv">Level <b id="sLv">1</b></div><div>Putaran <b id="sSpin">0</b></div><div>Dzikir selesai <b id="sDone">0</b></div><div>Total bacaan <b id="sTotal">0</b></div></div>
 <p class="gelar" id="gelar"></p>
 <div class="lvbar" title="Progres level"><i id="lvFill"></i></div>
 
@@ -105,8 +114,10 @@ textarea{resize:vertical;min-height:52px}
 
 <div class="wheelwrap"><div class="pointer"></div><canvas id="cv" aria-label="Roda dzikir"></canvas></div>
 <button class="spin" id="spinBtn">PUTAR</button>
-<div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
-<ul class="legend" id="legend"></ul>
+<div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="waBtn">WhatsApp</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
+<ul class="legend" id="legend"></ul></div>
+<div id="vNgaji" hidden><p class="ket" id="qInfo"></p><div id="qList"></div></div>
+<div id="vDoa" hidden><p class="ket">Ketuk doa untuk membuka bacaan dan artinya.</p><div id="dList"></div></div>
 <p class="credit">Game ini dibuat oleh <b>KIRANA CANTIK</b></p>
 
 <div class="ov" id="resOv"><div class="sheet" role="dialog" aria-modal="true">
@@ -158,9 +169,16 @@ textarea{resize:vertical;min-height:52px}
     <button class="chg" id="remClose">Tutup</button>
   </div>
 </div></div>
+<div class="ov" id="qOv"><div class="sheet" role="dialog" aria-modal="true">
+  <p class="res-n" id="qName"></p><p class="ket" id="qArt"></p>
+  <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button></div>
+  <div class="qtxt" id="qTxt"></div>
+  <div class="choices"><button class="yes" id="qDone">Selesai membaca</button><button class="chg" id="qClose">Tutup</button></div>
+</div></div>
 <canvas id="cf" aria-hidden="true"></canvas>
 <div class="toast" id="toast"></div>
 
+<script src="data.js"></script>
 <script>
 const DEFAULTS=[
 {n:"Surat Al-Ikhlas",c:10,a:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",t:"Katakanlah, Dialah Allah Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan. Tidak ada satu pun yang setara dengan-Nya.",k:"Surat pendek tentang keesaan Allah. Baca dengan tenang dan hadirkan hati."},
@@ -300,7 +318,7 @@ $("dPlus").onclick=()=>{daily.target=Math.min(20,daily.target+1);store.set("kb_d
 
 /* bagikan */
 $("shBtn").onclick=async()=>{
-  const link=/^https?:/.test(location.href)?" "+location.href:"";
+  const link=" "+APP_URL;
   const txt="Aku sudah Level "+lvl()+" ("+title(lvl())+") di Kirana Berdzikir, streak "+$("stk").textContent+" hari. Yuk berdzikir bersama!"+link;
   try{if(navigator.share){await navigator.share({title:"Kirana Berdzikir",text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(txt);toast("Teks disalin, tinggal tempel")}catch(e){prompt("Salin teks ini:",txt)}
@@ -355,6 +373,39 @@ let theme=store.get("kb_theme",(window.matchMedia&&matchMedia("(prefers-color-sc
 function applyTheme(){document.documentElement.setAttribute("data-theme",theme);$("themeBtn").textContent="Tema: "+(theme==="light"?"terang":"gelap")}
 $("themeBtn").onclick=()=>{theme=theme==="light"?"dark":"light";store.set("kb_theme",theme);applyTheme()};
 applyTheme();
+/* WhatsApp, tab, ngaji, doa */
+const APP_URL="https://princess-kirana.github.io/KIRANA-BERDZIKIR/";
+$("waBtn").onclick=()=>{const t="Assalamu'alaikum! Aku main Kirana Berdzikir, game roulette dzikir. Sekarang Level "+lvl()+" ("+title(lvl())+"). Ayo berdzikir bersama, main di sini: "+APP_URL;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
+function tab(n){["Wheel","Ngaji","Doa"].forEach(x=>{$("v"+x).hidden=x!==n;$("t"+x).setAttribute("aria-selected",x===n)});scrollTo(0,0)}
+["Wheel","Ngaji","Doa"].forEach(x=>$("t"+x).onclick=()=>tab(x));
+const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const JM=window.JUZ30_META||[],JT=window.JUZ30_TEXT||{},DOA=window.DOA||[];
+let qfs=store.get("kb_qfs",28),qcur=null;
+$("qInfo").textContent=JM.filter(m=>JT[m[0]]).length+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul.";
+JM.forEach(m=>{
+  const has=!!JT[m[0]],b=document.createElement("button");b.className="srow";b.disabled=!has;
+  b.innerHTML='<span class="dot"></span><span class="n"></span><span class="c"></span>';
+  b.firstChild.textContent=m[0];b.firstChild.style.background=has?"#1e8449":"#666";
+  b.children[1].textContent=m[1]+" ("+m[2]+")";b.children[2].textContent=has?m[3]+" ayat":"Segera";
+  b.onclick=()=>openQ(m[0]);$("qList").appendChild(b);
+});
+function openQ(no){
+  const m=JM.find(x=>x[0]===no);qcur=no;
+  $("qName").textContent=m[0]+". "+m[1];$("qArt").textContent=m[2]+" · "+m[3]+" ayat";
+  $("qTxt").innerHTML=JT[no].split("|").map((a,i)=>a+' <span class="am">'+AD(i+1)+'</span>').join(" ");
+  $("qTxt").style.fontSize=qfs+"px";$("qOv").classList.add("on");
+}
+const setF=d=>{qfs=Math.max(20,Math.min(48,qfs+d));store.set("kb_qfs",qfs);$("qTxt").style.fontSize=qfs+"px"};
+$("fMin").onclick=()=>setF(-3);$("fPlus").onclick=()=>setF(3);
+$("qClose").onclick=()=>$("qOv").classList.remove("on");
+$("qOv").onclick=e=>{if(e.target===$("qOv"))$("qOv").classList.remove("on")};
+$("qDone").onclick=()=>{const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();$("qOv").classList.remove("on");vib([60,40,60]);beep(990,.3);levelUp(oldT)};
+DOA.forEach(d=>{
+  const el=document.createElement("details");el.className="doa";
+  el.innerHTML='<summary></summary><div class="ar"></div><p class="art"></p>';
+  el.children[0].textContent=d.n;el.children[1].textContent=d.a;el.children[2].textContent=d.t;$("dList").appendChild(el);
+});
+
 /* layar pembuka + PWA */
 $("goBtn").onclick=()=>{beep(660,.08);$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),600)};
 $("goBtn").focus();

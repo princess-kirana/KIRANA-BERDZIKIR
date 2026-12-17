@@ -1,0 +1,28 @@
+/* Data Juz 30 (Juz Amma) dan Doa Harian. Tambah surah baru di JUZ30_TEXT: nomor surah -> ayat dipisah tanda | */
+window.JUZ30_META=[[78,"An-Naba'","Berita Besar",40],[79,"An-Nazi'at","Malaikat yang Mencabut",46],[80,"'Abasa","Ia Bermuka Masam",42],[81,"At-Takwir","Menggulung",29],[82,"Al-Infithar","Terbelah",19],[83,"Al-Muthaffifin","Orang yang Curang",36],[84,"Al-Insyiqaq","Terbelah",25],[85,"Al-Buruj","Gugusan Bintang",22],[86,"Ath-Thariq","Yang Datang di Malam Hari",17],[87,"Al-A'la","Yang Paling Tinggi",19],[88,"Al-Ghasyiyah","Hari Pembalasan",26],[89,"Al-Fajr","Fajar",30],[90,"Al-Balad","Negeri",20],[91,"Asy-Syams","Matahari",15],[92,"Al-Lail","Malam",21],[93,"Adh-Dhuha","Waktu Dhuha",11],[94,"Al-Insyirah","Kelapangan",8],[95,"At-Tin","Buah Tin",8],[96,"Al-'Alaq","Segumpal Darah",19],[97,"Al-Qadr","Kemuliaan",5],[98,"Al-Bayyinah","Bukti Nyata",8],[99,"Az-Zalzalah","Guncangan",8],[100,"Al-'Adiyat","Kuda Perang",11],[101,"Al-Qari'ah","Hari Kiamat",11],[102,"At-Takatsur","Bermegah-megahan",8],[103,"Al-'Asr","Masa",3],[104,"Al-Humazah","Pengumpat",9],[105,"Al-Fil","Gajah",5],[106,"Quraisy","Suku Quraisy",4],[107,"Al-Ma'un","Barang yang Berguna",7],[108,"Al-Kautsar","Nikmat yang Banyak",3],[109,"Al-Kafirun","Orang-orang Kafir",6],[110,"An-Nashr","Pertolongan",3],[111,"Al-Lahab","Gejolak Api",5],[112,"Al-Ikhlas","Ikhlas",4],[113,"Al-Falaq","Subuh",5],[114,"An-Nas","Manusia",6]];
+window.JUZ30_TEXT={
+103:"وَالْعَصْرِ|إِنَّ الْإِنسَانَ لَفِي خُسْرٍ|إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",
+104:"وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ|الَّذِي جَمَعَ مَالًا وَعَدَّدَهُ|يَحْسَبُ أَنَّ مَالَهُ أَخْلَدَهُ|كَلَّا ۖ لَيُنبَذَنَّ فِي الْحُطَمَةِ|وَمَا أَدْرَاكَ مَا الْحُطَمَةُ|نَارُ اللَّهِ الْمُوقَدَةُ|الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ|إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ|فِي عَمَدٍ مُّمَدَّدَةٍ",
+105:"أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ|أَلَمْ يَجْعَلْ كَيْدَهُمْ فِي تَضْلِيلٍ|وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ|تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ|فَجَعَلَهُمْ كَعَصْفٍ مَّأْكُولٍ",
+106:"لِإِيلَافِ قُرَيْشٍ|إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ|فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ|الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ",
+107:"أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ|فَذَٰلِكَ الَّذِي يَدُعُّ الْيَتِيمَ|وَلَا يَحُضُّ عَلَىٰ طَعَامِ الْمِسْكِينِ|فَوَيْلٌ لِّلْمُصَلِّينَ|الَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ|الَّذِينَ هُمْ يُرَاءُونَ|وَيَمْنَعُونَ الْمَاعُونَ",
+108:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ|فَصَلِّ لِرَبِّكَ وَانْحَرْ|إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",
+109:"قُلْ يَا أَيُّهَا الْكَافِرُونَ|لَا أَعْبُدُ مَا تَعْبُدُونَ|وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ|وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ|وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ|لَكُمْ دِينُكُمْ وَلِيَ دِينِ",
+110:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ|وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا|فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",
+111:"تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ|مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ|سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ|وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ|فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ",
+112:"قُلْ هُوَ اللَّهُ أَحَدٌ|اللَّهُ الصَّمَدُ|لَمْ يَلِدْ وَلَمْ يُولَدْ|وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",
+113:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ|مِن شَرِّ مَا خَلَقَ|وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ|وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ|وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+114:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ|مَلِكِ النَّاسِ|إِلَٰهِ النَّاسِ|مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ|الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ|مِنَ الْجِنَّةِ وَالنَّاسِ"
+};
+window.DOA=[
+{n:"Doa bangun tidur",a:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",t:"Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami akan dibangkitkan."},
+{n:"Doa sebelum makan",a:"اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ بِسْمِ اللَّهِ",t:"Ya Allah, berkahilah rezeki yang Engkau berikan kepada kami dan jauhkan kami dari azab neraka. Dengan nama Allah."},
+{n:"Doa sesudah makan",a:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",t:"Segala puji bagi Allah yang telah memberi kami makan dan minum, serta menjadikan kami orang-orang Muslim."},
+{n:"Doa masuk kamar mandi",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",t:"Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan."},
+{n:"Doa keluar rumah",a:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",t:"Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah."},
+{n:"Doa masuk masjid",a:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",t:"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."},
+{n:"Doa naik kendaraan",a:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ",t:"Maha Suci Allah yang telah menundukkan kendaraan ini bagi kami, padahal kami tidak mampu menguasainya, dan sungguh kepada Tuhan kami kami akan kembali."},
+{n:"Doa sebelum tidur",a:"بِاسْمِكَ اللَّهُمَّ أَحْيَا وَبِاسْمِكَ أَمُوتُ",t:"Dengan nama-Mu ya Allah, aku hidup dan dengan nama-Mu aku mati."},
+{n:"Doa untuk orang tua",a:"رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",t:"Ya Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah mereka sebagaimana mereka menyayangiku di waktu kecil."},
+{n:"Doa sapu jagat",a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",t:"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka."}
+];
