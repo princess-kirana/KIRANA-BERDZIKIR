@@ -44,7 +44,8 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;te
 #splash p{margin:0;color:#a9c4ba;font-size:.85rem;text-align:center}#splash p b{color:#e8b84a}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){#splash img,#splash .go{animation:none}#splash{transition:none}}
-.tabs{display:flex;gap:6px;margin:0 0 14px}.tabs button{flex:1;padding:10px 4px;font-size:.95rem}
+.tabs{display:flex;gap:6px;margin:0 0 14px}[hidden]{display:none!important}
+.tabs button{flex:1;padding:10px 2px;font-size:.85rem}
 .tabs button[aria-selected="true"]{background:var(--gb);color:#2b1d00;font-weight:700}
 .srow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px}
 .srow:disabled{opacity:.45;cursor:default}.srow .n{flex:1}.srow .c{color:var(--gold);font-size:.85rem;font-weight:600}
@@ -52,6 +53,13 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;te
 .am{display:inline-block;direction:ltr;min-width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:.55em;margin:0 4px;font-family:system-ui,sans-serif}
 .fs{display:flex;gap:8px;justify-content:center}.fs button{padding:6px 16px}
 .doa{background:var(--card);border-radius:12px;margin-bottom:8px;padding:12px 14px}.doa summary{cursor:pointer;font-weight:600}.doa .ar{font-size:1.5rem;line-height:2}
+.tabs.sub{margin-bottom:10px}.tabs.sub button{font-size:.9rem}
+.nf{display:grid;gap:8px;margin-bottom:14px}.nf textarea{min-height:110px}
+.note{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px}.note b{display:block}.note small{color:var(--mut)}
+.note p{white-space:pre-wrap;margin:8px 0;line-height:1.5}.note .nb{display:flex;gap:8px}.note .nb button{padding:6px 14px;font-size:.85rem}
+#undi{width:100%;margin-bottom:10px;background:var(--gb);color:#2b1d00;font-weight:700}
+.kopt{text-align:left;background:var(--card);color:var(--ink);padding:14px}.kopt:disabled{opacity:1;color:var(--ink)}
+.kopt.good{background:var(--ok);color:#06281b;font-weight:700}.kopt.bad{background:var(--warn);color:#2a0a00}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .credit{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0 0}.credit b{color:var(--gold)}
 .wheelwrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
@@ -105,7 +113,7 @@ textarea{resize:vertical;min-height:52px}
 </div>
 <h1>Kirana Berdzikir</h1>
 <p class="sub">Putar roda, baca dzikirnya, raih ketenangan.</p>
-<nav class="tabs" aria-label="Menu"><button id="tWheel" aria-selected="true">Roda</button><button id="tNgaji" aria-selected="false">Ngaji</button><button id="tDoa" aria-selected="false">Doa</button></nav>
+<nav class="tabs" aria-label="Menu"><button id="tWheel" aria-selected="true">Roda</button><button id="tNgaji" aria-selected="false">Ngaji</button><button id="tDoa" aria-selected="false">Doa</button><button id="tCatatan" aria-selected="false">Catatan</button><button id="tKuis" aria-selected="false">Kuis</button></nav>
 <div id="vWheel"><div class="stats"><div class="lv">Level <b id="sLv">1</b></div><div>Putaran <b id="sSpin">0</b></div><div>Dzikir selesai <b id="sDone">0</b></div><div>Total bacaan <b id="sTotal">0</b></div></div>
 <p class="gelar" id="gelar"></p>
 <div class="lvbar" title="Progres level"><i id="lvFill"></i></div>
@@ -114,10 +122,16 @@ textarea{resize:vertical;min-height:52px}
 
 <div class="wheelwrap"><div class="pointer"></div><canvas id="cv" aria-label="Roda dzikir"></canvas></div>
 <button class="spin" id="spinBtn">PUTAR</button>
-<div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="waBtn">WhatsApp</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
+<div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="syBtn">Sinkron</button><button id="waBtn">WhatsApp</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
 <ul class="legend" id="legend"></ul></div>
-<div id="vNgaji" hidden><p class="ket" id="qInfo"></p><div id="qList"></div></div>
-<div id="vDoa" hidden><p class="ket">Ketuk doa untuk membuka bacaan dan artinya.</p><div id="dList"></div></div>
+<div id="vNgaji" hidden><div class="tabs sub"><button id="nJuz" aria-selected="true">Juz 30</button><button id="nPil" aria-selected="false">Surat Pilihan</button></div><div id="pJuz"><p class="ket" id="qInfo"></p><div id="qList"></div></div><div id="pPil" hidden><p class="ket" id="pInfo"></p><div id="pList"></div></div></div>
+<div id="vDoa" hidden><div class="tabs sub"><button id="dHar" aria-selected="true">Doa Harian</button><button id="dPil" aria-selected="false">Doa Pilihan</button></div><div id="pHar"><p class="ket">Ketuk doa untuk membuka bacaan dan artinya.</p><div id="dList"></div></div><div id="pDP" hidden><button id="undi">Undi doa untukku</button><div id="eList"></div></div></div>
+<div id="vKuis" hidden>
+<div id="kStart"><p class="ket">Uji pengetahuanmu tentang dzikir dan agama. 5 soal acak, jawaban pilihan A sampai D. Skor minimal 3 menaikkan level.</p><p class="hint" id="kBest0"></p><button class="spin" id="kGo" style="margin-top:0">MULAI KUIS</button></div>
+<div id="kPlay" hidden><p class="hint" id="kNo"></p><p class="res-n" id="kQ" style="margin:10px 0 14px"></p><div class="choices" id="kOpt"></div><p class="q" id="kFb"></p><button class="spin" id="kNext" hidden>Soal berikutnya</button></div>
+<div id="kEnd" hidden><p class="res-n" id="kRes"></p><p class="hint" id="kBest"></p><button class="spin" id="kAgain">MAIN LAGI</button></div>
+</div>
+<div id="vCatatan" hidden><div class="nf"><input id="nTitle" placeholder="Judul (boleh kosong)" aria-label="Judul catatan"><textarea id="nText" placeholder="Tulis apa saja di sini..." aria-label="Isi catatan"></textarea><button class="yes" id="nSave" style="background:var(--ok);color:#06281b;font-weight:700">Simpan catatan</button></div><div id="nList"></div></div>
 <p class="credit">Game ini dibuat oleh <b>KIRANA CANTIK</b></p>
 
 <div class="ov" id="resOv"><div class="sheet" role="dialog" aria-modal="true">
@@ -174,6 +188,15 @@ textarea{resize:vertical;min-height:52px}
   <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button></div>
   <div class="qtxt" id="qTxt"></div>
   <div class="choices"><button class="yes" id="qDone">Selesai membaca</button><button class="chg" id="qClose">Tutup</button></div>
+</div></div>
+<div class="ov" id="syOv"><div class="sheet" role="dialog" aria-modal="true">
+  <p class="res-n">Sinkron ke GitHub</p>
+  <p class="ket">Simpan cadangan data (level, dzikir, catatan) ke repository GitHub dan ambil lagi di HP lain. Pakai repository <b>private</b> khusus data, karena catatan ikut tersimpan.</p>
+  <label class="fld">Repository (pemilik/nama)<input id="syRepo" placeholder="princess-kirana/kirana-data" autocapitalize="off" autocorrect="off"></label>
+  <label class="fld">Nama file<input id="syPath" placeholder="kirana-data.json" autocapitalize="off"></label>
+  <label class="fld">Token GitHub<input id="syTok" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+  <p class="hint" id="syStat">Token hanya disimpan di perangkat ini. Buat token fine-grained dengan izin Contents: Read and write, khusus untuk repository data.</p>
+  <div class="choices"><button class="yes" id="syUp">Simpan ke GitHub</button><button class="no" id="syDown">Ambil dari GitHub</button><button class="chg" id="syClose">Tutup</button></div>
 </div></div>
 <canvas id="cf" aria-hidden="true"></canvas>
 <div class="toast" id="toast"></div>
@@ -376,23 +399,26 @@ applyTheme();
 /* WhatsApp, tab, ngaji, doa */
 const APP_URL="https://princess-kirana.github.io/KIRANA-BERDZIKIR/";
 $("waBtn").onclick=()=>{const t="Assalamu'alaikum! Aku main Kirana Berdzikir, game roulette dzikir. Sekarang Level "+lvl()+" ("+title(lvl())+"). Ayo berdzikir bersama, main di sini: "+APP_URL;window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank")};
-function tab(n){["Wheel","Ngaji","Doa"].forEach(x=>{$("v"+x).hidden=x!==n;$("t"+x).setAttribute("aria-selected",x===n)});scrollTo(0,0)}
-["Wheel","Ngaji","Doa"].forEach(x=>$("t"+x).onclick=()=>tab(x));
+function tab(n){["Wheel","Ngaji","Doa","Catatan","Kuis"].forEach(x=>{$("v"+x).hidden=x!==n;$("t"+x).setAttribute("aria-selected",x===n)});scrollTo(0,0)}
+["Wheel","Ngaji","Doa","Catatan","Kuis"].forEach(x=>$("t"+x).onclick=()=>tab(x));
 const AD=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const JM=window.JUZ30_META||[],JT=window.JUZ30_TEXT||{},DOA=window.DOA||[];
+const JM=window.JUZ30_META||[],JT=window.JUZ30_TEXT||{},DOA=window.DOA||[],DP=window.DOA_PILIHAN||[],PM=window.PILIHAN_META||[],TX=Object.assign({},JT,window.PILIHAN_TEXT||{}),ALLM=JM.concat(PM);
 let qfs=store.get("kb_qfs",28),qcur=null;
-$("qInfo").textContent=JM.filter(m=>JT[m[0]]).length+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul.";
-JM.forEach(m=>{
-  const has=!!JT[m[0]],b=document.createElement("button");b.className="srow";b.disabled=!has;
+function surahList(box,metas){metas.forEach(m=>{
+  const has=!!TX[m[0]],b=document.createElement("button");b.className="srow";b.disabled=!has;
   b.innerHTML='<span class="dot"></span><span class="n"></span><span class="c"></span>';
   b.firstChild.textContent=m[0];b.firstChild.style.background=has?"#1e8449":"#666";
   b.children[1].textContent=m[1]+" ("+m[2]+")";b.children[2].textContent=has?m[3]+" ayat":"Segera";
-  b.onclick=()=>openQ(m[0]);$("qList").appendChild(b);
-});
+  b.onclick=()=>openQ(m[0]);box.appendChild(b)})}
+surahList($("qList"),JM);surahList($("pList"),PM);
+$("qInfo").textContent=JM.filter(m=>TX[m[0]]).length+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul.";
+$("pInfo").textContent=PM.filter(m=>TX[m[0]]).length+" dari "+PM.length+" surat pilihan sudah tersedia. Teks disiapkan bertahap.";
+function seg(ids,panes){ids.forEach((id,i)=>$(id).onclick=()=>ids.forEach((x,j)=>{$(x).setAttribute("aria-selected",i===j);$(panes[j]).hidden=i!==j}))}
+seg(["nJuz","nPil"],["pJuz","pPil"]);seg(["dHar","dPil"],["pHar","pDP"]);
 function openQ(no){
-  const m=JM.find(x=>x[0]===no);qcur=no;
+  const m=ALLM.find(x=>x[0]===no);qcur=no;
   $("qName").textContent=m[0]+". "+m[1];$("qArt").textContent=m[2]+" · "+m[3]+" ayat";
-  $("qTxt").innerHTML=JT[no].split("|").map((a,i)=>a+' <span class="am">'+AD(i+1)+'</span>').join(" ");
+  $("qTxt").innerHTML=TX[no].split("|").map((a,i)=>a+' <span class="am">'+AD(i+1)+'</span>').join(" ");
   $("qTxt").style.fontSize=qfs+"px";$("qOv").classList.add("on");
 }
 const setF=d=>{qfs=Math.max(20,Math.min(48,qfs+d));store.set("kb_qfs",qfs);$("qTxt").style.fontSize=qfs+"px"};
@@ -400,11 +426,126 @@ $("fMin").onclick=()=>setF(-3);$("fPlus").onclick=()=>setF(3);
 $("qClose").onclick=()=>$("qOv").classList.remove("on");
 $("qOv").onclick=e=>{if(e.target===$("qOv"))$("qOv").classList.remove("on")};
 $("qDone").onclick=()=>{const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();$("qOv").classList.remove("on");vib([60,40,60]);beep(990,.3);levelUp(oldT)};
-DOA.forEach(d=>{
+function renderDoa(list,box){list.forEach(d=>{
   const el=document.createElement("details");el.className="doa";
   el.innerHTML='<summary></summary><div class="ar"></div><p class="art"></p>';
-  el.children[0].textContent=d.n;el.children[1].textContent=d.a;el.children[2].textContent=d.t;$("dList").appendChild(el);
-});
+  el.children[0].textContent=d.n;el.children[1].textContent=d.a;el.children[2].textContent=d.t;box.appendChild(el)})}
+renderDoa(DOA,$("dList"));renderDoa(DP,$("eList"));
+$("undi").onclick=()=>{const i=Math.floor(Math.random()*DP.length),els=[...$("eList").children];els.forEach(e=>e.open=false);els[i].open=true;els[i].scrollIntoView({behavior:"smooth",block:"center"});beep(880,.2);vib(40);toast("Doa untukmu: "+DP[i].n.split(" (")[0])};
+
+/* catatan kirana */
+let notes=store.get("kb_notes",[]),editId=null;
+function renderNotes(){
+  const box=$("nList");box.innerHTML="";
+  if(!notes.length){box.innerHTML='<p class="ket">Belum ada catatan. Tulis apa saja di atas.</p>';return}
+  notes.forEach(n=>{
+    const d=document.createElement("div");d.className="note";
+    d.innerHTML='<b></b><small></small><p></p><div class="nb"><button class="no">Edit</button><button class="del">Hapus</button></div>';
+    d.children[0].textContent=n.t||"Tanpa judul";
+    d.children[1].textContent=new Date(n.d).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"});
+    d.children[2].textContent=n.x;
+    const [be,bd]=d.querySelectorAll("button");
+    be.onclick=()=>{editId=n.id;$("nTitle").value=n.t||"";$("nText").value=n.x;$("nSave").textContent="Perbarui catatan";scrollTo(0,0)};
+    bd.onclick=()=>{if(confirm("Hapus catatan ini?")){notes=notes.filter(z=>z.id!==n.id);store.set("kb_notes",notes);renderNotes()}};
+    box.appendChild(d);
+  });
+}
+$("nSave").onclick=()=>{
+  const t=$("nTitle").value.trim(),x=$("nText").value.trim();if(!x)return toast("Tulis catatannya dulu");
+  if(editId){const n=notes.find(z=>z.id===editId);if(n){n.t=t;n.x=x;n.d=Date.now()}}else notes.unshift({id:Date.now(),t,x,d:Date.now()});
+  editId=null;$("nTitle").value=$("nText").value="";$("nSave").textContent="Simpan catatan";
+  store.set("kb_notes",notes);renderNotes();toast("Catatan tersimpan");
+};
+renderNotes();
+
+/* sinkron GitHub */
+const KEYS=["kb_items2","kb_stats","kb_daily","kb_streak","kb_rem","kb_notes","kb_quiz","kb_theme","kb_qfs"];
+const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
+const syMsg=t=>$("syStat").textContent=t;
+function cfg(){const c={repo:$("syRepo").value.trim(),path:$("syPath").value.trim()||"kirana-data.json",token:$("syTok").value.trim()};store.set("kb_sync",c);return c}
+function gh(c,method,body){return fetch("https://api.github.com/repos/"+c.repo+"/contents/"+encodeURI(c.path),{method,cache:"no-store",headers:{Authorization:"Bearer "+c.token,Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined})}
+$("syBtn").onclick=()=>{const c=store.get("kb_sync",{});$("syRepo").value=c.repo||"";$("syPath").value=c.path||"kirana-data.json";$("syTok").value=c.token||"";$("syOv").classList.add("on")};
+$("syClose").onclick=()=>$("syOv").classList.remove("on");
+$("syOv").onclick=e=>{if(e.target===$("syOv"))$("syOv").classList.remove("on")};
+function checkCfg(c){if(!/^[\w.-]+\/[\w.-]+$/.test(c.repo)){syMsg("Isi repository dengan format pemilik/nama.");return false}if(!c.token){syMsg("Isi token GitHub dulu.");return false}return true}
+$("syUp").onclick=async()=>{
+  const c=cfg();if(!checkCfg(c))return;syMsg("Mengirim data...");
+  try{
+    const snap={v:1,waktu:new Date().toISOString()};KEYS.forEach(k=>{const v=store.get(k,null);if(v!==null)snap[k]=v});
+    let sha;const g=await gh(c,"GET");
+    if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error("tidak bisa membaca repository ("+g.status+"). Cek nama repository dan izin token.");
+    const r=await gh(c,"PUT",{message:"Sinkron Kirana Berdzikir",content:b64(JSON.stringify(snap,null,1)),sha});
+    if(!r.ok)throw new Error("gagal menyimpan ("+r.status+"). Pastikan token punya izin Contents: Read and write.");
+    syMsg("Berhasil disimpan pukul "+new Date().toLocaleTimeString("id-ID"));
+  }catch(e){syMsg("Gagal: "+e.message)}
+};
+$("syDown").onclick=async()=>{
+  const c=cfg();if(!checkCfg(c))return;syMsg("Mengambil data...");
+  try{
+    const g=await gh(c,"GET");if(!g.ok)throw new Error(g.status===404?"file belum ada di repository.":"tidak bisa membaca ("+g.status+").");
+    const o=JSON.parse(unb64((await g.json()).content));
+    if(!confirm("Data di HP ini akan diganti dengan data dari GitHub ("+(o.waktu||"")+"). Lanjutkan?")){syMsg("Dibatalkan.");return}
+    KEYS.forEach(k=>{if(k in o)store.set(k,o[k])});syMsg("Berhasil. Memuat ulang...");setTimeout(()=>location.reload(),600);
+  }catch(e){syMsg("Gagal: "+e.message)}
+};
+
+/* kuis */
+const QZ=[
+["Ada berapa jumlah rukun Islam?",["3","4","5","6"],2],
+["Ada berapa jumlah rukun iman?",["5","6","7","8"],1],
+["Surat Al-Ikhlas terdiri dari berapa ayat?",["3","4","5","6"],1],
+["Surat Al-Fatihah terdiri dari berapa ayat?",["5","6","7","8"],2],
+["Ayat Kursi terdapat dalam surat apa?",["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa"],1],
+["Apa arti \"Subhanallah\"?",["Allah Maha Besar","Maha Suci Allah","Segala puji bagi Allah","Aku memohon ampun kepada Allah"],1],
+["Apa arti \"Alhamdulillah\"?",["Segala puji bagi Allah","Maha Suci Allah","Allah Maha Besar","Dengan nama Allah"],0],
+["Apa arti \"Allahu Akbar\"?",["Allah Maha Pengampun","Allah Maha Besar","Allah Maha Suci","Allah Maha Penyayang"],1],
+["Apa arti \"Astaghfirullah\"?",["Aku berserah kepada Allah","Allah Maha Kuasa","Aku memohon ampun kepada Allah","Cukuplah Allah bagi kami"],2],
+["Apa arti kalimat \"Laa ilaha illallah\"?",["Tidak ada tuhan selain Allah","Allah Maha Tahu","Segala puji bagi Allah","Allah Maha Melihat"],0],
+["Apa arti kata dzikir?",["Berpuasa","Mengingat Allah","Bersedekah","Berhaji"],1],
+["Setelah shalat, tasbih, tahmid, dan takbir lazim dibaca masing-masing berapa kali?",["10","20","33","100"],2],
+["Berapa jumlah shalat wajib dalam sehari semalam?",["3","4","5","6"],2],
+["Berapa rakaat shalat Subuh?",["1","2","3","4"],1],
+["Puasa wajib dilakukan pada bulan apa?",["Muharram","Rajab","Ramadhan","Syawal"],2],
+["Siapa nabi dan rasul terakhir?",["Nabi Isa","Nabi Musa","Nabi Ibrahim","Nabi Muhammad"],3],
+["Malaikat yang menyampaikan wahyu kepada para nabi adalah?",["Mikail","Jibril","Israfil","Izrail"],1],
+["Surat pertama dalam Al-Qur'an adalah?",["Al-Baqarah","Al-Fatihah","Al-Ikhlas","An-Nas"],1],
+["Berapa jumlah surat dalam Al-Qur'an?",["100","110","114","124"],2],
+["Berapa jumlah juz dalam Al-Qur'an?",["20","30","40","114"],1],
+["Wahyu pertama diterima Nabi Muhammad di gua apa?",["Hira","Tsur","Uhud","Safa"],0],
+["Ke arah mana umat Islam menghadap saat shalat?",["Madinah","Masjid Al-Aqsa","Ka'bah di Makkah","Bukit Uhud"],2],
+["Hari raya setelah bulan Ramadhan adalah?",["Idul Adha","Idul Fitri","Maulid Nabi","Isra Mi'raj"],1]
+];
+let qz=null;const LT="ABCD",shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const bestTxt=()=>"Skor terbaik: "+store.get("kb_quiz",{best:0}).best+" dari 5";
+$("kBest0").textContent=bestTxt();
+function qStart(){
+  qz={q:shuf(QZ).slice(0,5).map(x=>({s:x[0],o:shuf(x[1].map((t,i)=>({t,ok:i===x[2]})))})),i:0,sk:0};
+  $("kStart").hidden=true;$("kEnd").hidden=true;$("kPlay").hidden=false;qShow();
+}
+function qShow(){
+  const c=qz.q[qz.i];$("kNo").textContent="Soal "+(qz.i+1)+" dari "+qz.q.length+" · Benar "+qz.sk;
+  $("kQ").textContent=c.s;$("kFb").textContent="";$("kNext").hidden=true;
+  const box=$("kOpt");box.innerHTML="";
+  c.o.forEach((o,j)=>{const b=document.createElement("button");b.className="kopt";b.textContent=LT[j]+". "+o.t;b.onclick=()=>qAns(j);box.appendChild(b)});
+}
+function qAns(j){
+  const c=qz.q[qz.i];
+  [...$("kOpt").children].forEach((b,k)=>{b.disabled=true;if(c.o[k].ok)b.classList.add("good");else if(k===j)b.classList.add("bad")});
+  if(c.o[j].ok){qz.sk++;beep(880,.15);$("kFb").textContent="Benar! Masya Allah."}
+  else{beep(220,.25);$("kFb").textContent="Jawaban yang benar: "+LT[c.o.findIndex(o=>o.ok)]}
+  $("kNext").textContent=qz.i+1<qz.q.length?"Soal berikutnya":"Lihat hasil";$("kNext").hidden=false;
+}
+$("kGo").onclick=qStart;$("kAgain").onclick=qStart;
+$("kNext").onclick=()=>{qz.i++;qz.i<qz.q.length?qShow():qEnd()};
+function qEnd(){
+  $("kPlay").hidden=true;$("kEnd").hidden=false;
+  const n=qz.q.length,sk=qz.sk,qs=store.get("kb_quiz",{best:0});
+  if(sk>qs.best){qs.best=sk;store.set("kb_quiz",qs)}
+  let msg="Skor "+sk+" dari "+n+".";
+  if(sk>=3){const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();levelUp(oldT);msg+=" Hebat! Level naik 1."}
+  else msg+=" Belajar lagi ya. Skor minimal 3 untuk naik level.";
+  $("kRes").textContent=msg;$("kBest").textContent=bestTxt();
+}
 
 /* layar pembuka + PWA */
 $("goBtn").onclick=()=>{beep(660,.08);$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),600)};
