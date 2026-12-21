@@ -64,6 +64,8 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;te
 .tr{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:var(--mut);margin:4px 0}
 .lt{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;font-style:italic;color:var(--gold);margin:4px 0;line-height:1.5}
 .lat{font-style:italic;color:var(--gold);text-align:center;line-height:1.5;margin:4px 0}
+.hw{filter:blur(8px);cursor:pointer;user-select:none;transition:filter .2s}.hw.show{filter:none}
+.fs{flex-wrap:wrap}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .credit{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0 0}.credit b{color:var(--gold)}
 .wheelwrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
@@ -129,9 +131,14 @@ textarea{resize:vertical;min-height:52px}
 <div class="row"><button id="editBtn">Edit dzikir</button><button id="themeBtn">Tema: gelap</button><button id="remBtn">Pengingat</button><button id="syBtn">Sinkron</button><button id="waBtn">WhatsApp</button><button id="shBtn">Bagikan</button><button id="infoBtn">Info</button><button id="sndBtn">Suara: nyala</button></div>
 <ul class="legend" id="legend"></ul></div>
 <div id="vNgaji" hidden><div class="tabs sub"><button id="nJuz" aria-selected="true">Juz 30</button><button id="nPil" aria-selected="false">Surat Pilihan</button></div><div id="pJuz"><p class="ket" id="qInfo"></p><div id="qList"></div></div><div id="pPil" hidden><p class="ket" id="pInfo"></p><div id="pList"></div></div></div>
-<div id="vDoa" hidden><div class="tabs sub"><button id="dHar" aria-selected="true">Doa Harian</button><button id="dPil" aria-selected="false">Doa Pilihan</button></div><div id="pHar"><p class="ket">Ketuk doa untuk membuka bacaan dan artinya.</p><div id="dList"></div></div><div id="pDP" hidden><button id="undi">Undi doa untukku</button><div id="eList"></div></div></div>
+<div id="vDoa" hidden><div class="tabs sub"><button id="dHar" aria-selected="true">Doa Harian</button><button id="dPil" aria-selected="false">Doa Pilihan</button><button id="dPP" aria-selected="false">Pagi &amp; Petang</button></div><div id="pHar"><p class="ket">Ketuk doa untuk membuka bacaan dan artinya.</p><div id="dList"></div></div><div id="pPP" hidden><p class="ket">Waktu yang dianjurkan: pagi setelah Subuh hingga matahari naik, petang setelah Ashar hingga Maghrib. Ketuk bacaan untuk membukanya.</p><div class="tabs sub"><button id="ppA" aria-selected="true">Pagi</button><button id="ppB" aria-selected="false">Petang</button></div><div id="ppList"></div><button class="spin" id="ppDone">Selesai dzikir pagi</button></div>
+<div id="pDP" hidden><button id="undi">Undi doa untukku</button><div id="eList"></div></div></div>
 <div id="vKuis" hidden>
-<div id="kStart"><p class="ket">Uji pengetahuanmu tentang dzikir dan agama. 5 soal acak, jawaban pilihan A sampai D. Skor minimal 3 menaikkan level.</p><p class="hint" id="kBest0"></p><button class="spin" id="kGo" style="margin-top:0">MULAI KUIS</button></div>
+<div id="kStart"><p class="ket">Uji pengetahuanmu tentang dzikir dan agama. Jawaban pilihan A sampai D. Skor minimal 60% menaikkan level.</p>
+<p class="hint">Kategori</p>
+<div class="tabs sub"><button id="kc_semua" aria-selected="true">Semua</button><button id="kc_dzikir" aria-selected="false">Dzikir</button><button id="kc_ibadah" aria-selected="false">Ibadah</button><button id="kc_quran" aria-selected="false">Al-Qur'an</button><button id="kc_umum" aria-selected="false">Umum</button></div>
+<p class="hint">Jumlah soal</p>
+<div class="tabs sub"><button id="kn5" aria-selected="true">5 soal</button><button id="kn10" aria-selected="false">10 soal</button></div><p class="hint" id="kBest0"></p><button class="spin" id="kGo" style="margin-top:0">MULAI KUIS</button></div>
 <div id="kPlay" hidden><p class="hint" id="kNo"></p><p class="res-n" id="kQ" style="margin:10px 0 14px"></p><div class="choices" id="kOpt"></div><p class="q" id="kFb"></p><button class="spin" id="kNext" hidden>Soal berikutnya</button></div>
 <div id="kEnd" hidden><p class="res-n" id="kRes"></p><p class="hint" id="kBest"></p><button class="spin" id="kAgain">MAIN LAGI</button></div>
 </div>
@@ -189,8 +196,9 @@ textarea{resize:vertical;min-height:52px}
 </div></div>
 <div class="ov" id="qOv"><div class="sheet" role="dialog" aria-modal="true">
   <p class="res-n" id="qName"></p><p class="ket" id="qArt"></p>
-  <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button><button id="trBtn" hidden>Terjemah</button><button id="laBtn" hidden>Latin</button></div>
+  <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button><button id="trBtn" hidden>Terjemah</button><button id="laBtn" hidden>Latin</button><button id="hfBtn">Hafalan: mati</button></div>
   <p class="hint" id="trNote" hidden>Terjemah ringkas. Cocokkan dengan Al-Qur'an dan Terjemahnya (Kemenag).</p>
+  <p class="hint" id="hfNote" hidden>Mode hafalan: ketuk ayat untuk melihat jawabannya.</p>
   <div class="qtxt" id="qTxt"></div>
   <div class="choices"><button class="yes" id="qDone">Selesai membaca</button><button class="chg" id="qClose">Tutup</button></div>
 </div></div>
@@ -421,17 +429,20 @@ surahList($("qList"),JM);surahList($("pList"),PM);
 {const n=JM.filter(m=>TX[m[0]]).length;$("qInfo").textContent=n===JM.length?"Juz 30 lengkap: "+n+" surah siap dibaca.":n+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul."}
 $("pInfo").textContent=PM.filter(m=>TX[m[0]]).length+" dari "+PM.length+" surat pilihan sudah tersedia. Teks disiapkan bertahap.";
 function seg(ids,panes){ids.forEach((id,i)=>$(id).onclick=()=>ids.forEach((x,j)=>{$(x).setAttribute("aria-selected",i===j);$(panes[j]).hidden=i!==j}))}
-seg(["nJuz","nPil"],["pJuz","pPil"]);seg(["dHar","dPil"],["pHar","pDP"]);
+seg(["nJuz","nPil"],["pJuz","pPil"]);seg(["dHar","dPil","dPP"],["pHar","pDP","pPP"]);
 const TR=window.TERJEMAH||{};let showTr=store.get("kb_tr",true);
+let hf=0;
+function mask(a){return hf===2?'<span class="hw">'+a+'</span>':a.split(" ").map((w,i)=>i%2?'<span class="hw">'+w+'</span>':w).join(" ")}
 function drawQ(){
   const ay=TX[qcur].split("|"),tr=TR[qcur]?TR[qcur].split("|"):null,la=LA[qcur]?LA[qcur].split("|"):null,q=$("qTxt");
-  const sT=tr&&showTr,sL=la&&showLa;
+  const sT=tr&&showTr,sL=la&&showLa&&!hf;
   $("trBtn").hidden=!tr;$("trBtn").textContent="Terjemah: "+(showTr?"tampil":"sembunyi");
+  $("hfBtn").textContent="Hafalan: "+["mati","sebagian","semua"][hf];$("hfNote").hidden=!hf;
   $("laBtn").hidden=!la;$("laBtn").textContent="Latin: "+(showLa?"tampil":"sembunyi");
   q.style.fontSize=qfs+"px";$("trNote").hidden=!sT;
-  if(sT||sL){
+  if(sT||sL||hf){
     q.classList.add("blk");
-    q.innerHTML=ay.map((a,i)=>'<div class="ay"><div>'+a+' <span class="am">'+AD(i+1)+'</span></div>'+(sL?'<p class="lt"></p>':'')+(sT?'<p class="tr"></p>':'')+'</div>').join("");
+    q.innerHTML=ay.map((a,i)=>'<div class="ay"><div>'+(hf?mask(a):a)+' <span class="am">'+AD(i+1)+'</span></div>'+(sL?'<p class="lt"></p>':'')+(sT?'<p class="tr"></p>':'')+'</div>').join("");
     if(sL)q.querySelectorAll(".lt").forEach((p,i)=>p.textContent=la[i]||"");
     if(sT)q.querySelectorAll(".tr").forEach((p,i)=>p.textContent=(i+1)+". "+(tr[i]||""));
   }else{
@@ -441,11 +452,13 @@ function drawQ(){
 }
 const LA=window.LATIN||{};let showLa=store.get("kb_la",true);
 $("laBtn").onclick=()=>{showLa=!showLa;store.set("kb_la",showLa);drawQ()};
+$("hfBtn").onclick=()=>{hf=(hf+1)%3;drawQ()};
+$("qTxt").onclick=e=>{if(!hf)return;const ay=e.target.closest(".ay");if(!ay)return;const w=[...ay.querySelectorAll(".hw")],show=w.some(x=>!x.classList.contains("show"));w.forEach(x=>x.classList.toggle("show",show))};
 $("trBtn").onclick=()=>{showTr=!showTr;store.set("kb_tr",showTr);drawQ()};
 function openQ(no){
   const m=ALLM.find(x=>x[0]===no);qcur=no;
   $("qName").textContent=m[0]+". "+m[1];$("qArt").textContent=m[2]+" · "+m[3]+" ayat";
-  drawQ();$("qOv").classList.add("on");
+  hf=0;drawQ();$("qOv").classList.add("on");
 }
 const setF=d=>{qfs=Math.max(20,Math.min(48,qfs+d));store.set("kb_qfs",qfs);$("qTxt").style.fontSize=qfs+"px"};
 $("fMin").onclick=()=>setF(-3);$("fPlus").onclick=()=>setF(3);
@@ -543,11 +556,57 @@ const QZ=[
 ["Ke arah mana umat Islam menghadap saat shalat?",["Madinah","Masjid Al-Aqsa","Ka'bah di Makkah","Bukit Uhud"],2],
 ["Hari raya setelah bulan Ramadhan adalah?",["Idul Adha","Idul Fitri","Maulid Nabi","Isra Mi'raj"],1]
 ];
+const NEWQ=[
+["Apa arti 'Bismillah'?",["Dengan nama Allah","Segala puji bagi Allah","Allah Maha Besar","Maha Suci Allah"],0,"dzikir"],
+["Apa arti 'Hasbunallah wa ni'mal wakil'?",["Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung","Allah Maha Pengampun","Allah Maha Penyayang","Allah Maha Tinggi"],0,"dzikir"],
+["Apa arti 'Laa haula wa laa quwwata illaa billaah'?",["Tiada daya dan kekuatan kecuali dengan pertolongan Allah","Segala puji bagi Allah","Aku berlindung kepada Allah","Allah Maha Mengetahui"],0,"dzikir"],
+["Kalimat 'Innaa lillaahi wa innaa ilaihi raaji'uun' diucapkan ketika?",["Mendapat musibah atau kabar duka","Bersin","Akan makan","Akan tidur"],0,"dzikir"],
+["Ucapan 'Masya Allah' menunjukkan?",["Kekaguman atas ciptaan Allah","Permohonan ampun","Rasa takut","Rasa marah"],0,"dzikir"],
+["Apa arti 'Subhanallahi wa bihamdihi'?",["Maha Suci Allah dan segala puji bagi-Nya","Allah Maha Besar","Tiada tuhan selain Allah","Cukuplah Allah bagi kami"],0,"dzikir"],
+["Apa yang diucapkan ketika bersin?",["Alhamdulillah","Astaghfirullah","Subhanallah","Allahu Akbar"],0,"dzikir"],
+["Orang yang bersin lalu mengucap Alhamdulillah, dijawab dengan?",["Yarhamukallah","Barakallah","Masya Allah","Allahu Akbar"],0,"dzikir"],
+["Apa arti 'Insya Allah'?",["Jika Allah menghendaki","Terima kasih","Dengan nama Allah","Allah Maha Besar"],0,"dzikir"],
+["Doa sapu jagat memohon kebaikan di mana?",["Dunia dan akhirat","Hanya di dunia","Hanya di akhirat","Hanya untuk keluarga"],0,"dzikir"],
+["Rukun Islam yang pertama adalah?",["Mengucap dua kalimat syahadat","Shalat","Zakat","Puasa"],0,"ibadah"],
+["Berapa rakaat shalat Maghrib?",["2","3","4","5"],1,"ibadah"],
+["Berapa rakaat shalat Isya?",["2","3","4","5"],2,"ibadah"],
+["Shalat yang wajib dikerjakan laki-laki berjamaah pada hari Jumat adalah?",["Shalat Jumat","Shalat Dhuha","Shalat Tahajud","Shalat Witir"],0,"ibadah"],
+["Bersuci dengan air sebelum shalat disebut?",["Wudhu","Tayamum","Haji","Umrah"],0,"ibadah"],
+["Pengganti wudhu dengan debu ketika tidak ada air disebut?",["Tayamum","Mandi besar","Istinja","Tahajud"],0,"ibadah"],
+["Ibadah haji dilaksanakan di kota?",["Makkah","Madinah","Kairo","Yerusalem"],0,"ibadah"],
+["Zakat yang dikeluarkan pada bulan Ramadhan sebelum shalat Idul Fitri adalah?",["Zakat fitrah","Zakat mal","Zakat emas","Zakat tanaman"],0,"ibadah"],
+["Azan dikumandangkan untuk menandai?",["Masuknya waktu shalat","Dimulainya puasa","Berakhirnya haji","Waktu zakat"],0,"ibadah"],
+["Shalat yang dikerjakan pada sepertiga malam terakhir adalah?",["Tahajud","Dhuha","Ashar","Jumat"],0,"ibadah"],
+["Surat terpanjang dalam Al-Qur'an adalah?",["Al-Baqarah","Yasin","Al-Kahfi","An-Nisa"],0,"quran"],
+["Surat Al-Fatihah juga dikenal dengan nama?",["Ummul Kitab","Al-Mulk","Ar-Rahman","Al-Kafirun"],0,"quran"],
+["Surat yang tidak diawali dengan Bismillah adalah?",["At-Taubah","Al-Ikhlas","An-Nas","Al-Fatihah"],0,"quran"],
+["Al-Qur'an mulai diturunkan pada malam?",["Lailatul Qadar","Nisfu Syaban","Isra Mi'raj","Maulid"],0,"quran"],
+["Surat Al-Falaq dan An-Nas disebut juga?",["Al-Mu'awwidzatain","Al-Musabbihat","Al-Hawamim","Az-Zahrawain"],0,"quran"],
+["Surat Al-Kautsar terdiri dari berapa ayat?",["3","4","5","6"],0,"quran"],
+["Surat Yasin terdiri dari berapa ayat?",["73","83","93","103"],1,"quran"],
+["Surat Al-Mulk terdiri dari berapa ayat?",["20","25","30","35"],2,"quran"],
+["Surat Al-Waqi'ah terdiri dari berapa ayat?",["86","96","106","76"],1,"quran"],
+["Surat Al-Qadr menyebut malam yang lebih baik dari?",["Seribu bulan","Seratus tahun","Seribu hari","Sepuluh tahun"],0,"quran"],
+["Nabi Muhammad lahir di kota?",["Makkah","Madinah","Thaif","Yaman"],0,"umum"],
+["Nabi yang membangun Ka'bah bersama putranya adalah?",["Ibrahim","Nuh","Yusuf","Musa"],0,"umum"],
+["Nabi yang pernah berada di dalam perut ikan besar adalah?",["Yunus","Ayub","Zakariya","Idris"],0,"umum"],
+["Nabi yang membuat bahtera besar saat banjir adalah?",["Nuh","Hud","Salih","Luth"],0,"umum"],
+["Nabi Muhammad berhijrah dari Makkah menuju?",["Madinah","Mesir","Syam","Habasyah"],0,"umum"],
+["Perjalanan Nabi dari Makkah ke Al-Aqsa lalu ke langit disebut?",["Isra Mi'raj","Hijrah","Fathu Makkah","Perang Badar"],0,"umum"],
+["Khalifah pertama setelah Nabi Muhammad wafat adalah?",["Abu Bakar Ash-Shiddiq","Umar bin Khattab","Utsman bin Affan","Ali bin Abi Thalib"],0,"umum"],
+["Berapa jumlah nabi dan rasul yang wajib diketahui?",["25","20","10","40"],0,"umum"],
+["Sifat Rasul yang berarti dapat dipercaya adalah?",["Amanah","Fathanah","Tabligh","Shiddiq"],0,"umum"],
+["Maulid Nabi diperingati pada bulan?",["Rabiul Awal","Ramadhan","Dzulhijjah","Syawal"],0,"umum"]
+];
+const OLDC=["ibadah","umum","quran","quran","quran","dzikir","dzikir","dzikir","dzikir","dzikir","dzikir","dzikir","ibadah","ibadah","ibadah","umum","umum","quran","quran","quran","umum","ibadah","ibadah"];
+OLDC.forEach((c,i)=>{QZ[i][3]=c});QZ.push(...NEWQ);
+let kCat="semua",kN=5;
 let qz=null;const LT="ABCD",shuf=a=>a.slice().sort(()=>Math.random()-.5);
-const bestTxt=()=>"Skor terbaik: "+store.get("kb_quiz",{best:0}).best+" dari 5";
+const bestP=()=>{const q=store.get("kb_quiz",{});return q.bestP!==undefined?q.bestP:(q.best?q.best*20:0)};
+const bestTxt=()=>"Skor terbaik: "+bestP()+"%";
 $("kBest0").textContent=bestTxt();
 function qStart(){
-  qz={q:shuf(QZ).slice(0,5).map(x=>({s:x[0],o:shuf(x[1].map((t,i)=>({t,ok:i===x[2]})))})),i:0,sk:0};
+  qz={q:shuf(QZ.filter(x=>kCat==="semua"||x[3]===kCat)).slice(0,kN).map(x=>({s:x[0],o:shuf(x[1].map((t,i)=>({t,ok:i===x[2]})))})),i:0,sk:0};
   $("kStart").hidden=true;$("kEnd").hidden=true;$("kPlay").hidden=false;qShow();
 }
 function qShow(){
@@ -563,17 +622,45 @@ function qAns(j){
   else{beep(220,.25);$("kFb").textContent="Jawaban yang benar: "+LT[c.o.findIndex(o=>o.ok)]}
   $("kNext").textContent=qz.i+1<qz.q.length?"Soal berikutnya":"Lihat hasil";$("kNext").hidden=false;
 }
+["semua","dzikir","ibadah","quran","umum"].forEach(c=>$("kc_"+c).onclick=()=>{kCat=c;["semua","dzikir","ibadah","quran","umum"].forEach(x=>$("kc_"+x).setAttribute("aria-selected",x===c))});
+[5,10].forEach(n=>$("kn"+n).onclick=()=>{kN=n;[5,10].forEach(x=>$("kn"+x).setAttribute("aria-selected",x===n))});
 $("kGo").onclick=qStart;$("kAgain").onclick=qStart;
 $("kNext").onclick=()=>{qz.i++;qz.i<qz.q.length?qShow():qEnd()};
 function qEnd(){
   $("kPlay").hidden=true;$("kEnd").hidden=false;
-  const n=qz.q.length,sk=qz.sk,qs=store.get("kb_quiz",{best:0});
-  if(sk>qs.best){qs.best=sk;store.set("kb_quiz",qs)}
+  const n=qz.q.length,sk=qz.sk,pct=Math.round(sk*100/n);
+  if(pct>bestP()){store.set("kb_quiz",{bestP:pct})}
   let msg="Skor "+sk+" dari "+n+".";
-  if(sk>=3){const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();levelUp(oldT);msg+=" Hebat! Level naik 1."}
-  else msg+=" Belajar lagi ya. Skor minimal 3 untuk naik level.";
+  if(sk>=Math.ceil(n*0.6)){const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();levelUp(oldT);msg+=" Hebat! Level naik 1."}
+  else msg+=" Belajar lagi ya. Skor minimal 60% untuk naik level.";
   $("kRes").textContent=msg;$("kBest").textContent=bestTxt();
 }
+
+/* dzikir pagi dan petang */
+const PP=window.DZIKIR_PP||[];let ppMode=new Date().getHours()<12?"pagi":"petang";
+function renderPP(){
+  const box=$("ppList");box.innerHTML="";
+  PP.forEach(it=>{
+    let a=it.a,l=it.l,t=it.t;
+    if(it.ref){a=TX[it.ref].split("|").join(" ");l=LA[it.ref]?LA[it.ref].split("|").join(" "):"";t=TR[it.ref]?TR[it.ref].split("|").join(" "):""}
+    if(it.kursi){a=DEFAULTS[1].a;t=DEFAULTS[1].t}
+    if(ppMode==="petang"&&it.a2){a=it.a2;l=it.l2||l;t=it.t2||t}
+    const el=document.createElement("details");el.className="doa";
+    el.innerHTML='<summary></summary><div class="ar"></div><p class="lat"></p><p class="art"></p>';
+    el.children[0].textContent=it.n+" · "+it.c;el.children[1].textContent=a||"";
+    el.children[2].textContent=l||"";el.children[2].hidden=!l;el.children[3].textContent=t||"";box.appendChild(el);
+  });
+  $("ppA").setAttribute("aria-selected",ppMode==="pagi");$("ppB").setAttribute("aria-selected",ppMode==="petang");
+  $("ppDone").textContent="Selesai dzikir "+ppMode;
+}
+$("ppA").onclick=()=>{ppMode="pagi";renderPP()};$("ppB").onclick=()=>{ppMode="petang";renderPP()};
+$("ppDone").onclick=()=>{
+  let pp=store.get("kb_pp",{d:""});if(pp.d!==today())pp={d:today()};
+  if(pp[ppMode])return toast("Dzikir "+ppMode+" hari ini sudah selesai. Lanjut besok ya!");
+  pp[ppMode]=true;store.set("kb_pp",pp);
+  const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();levelUp(oldT);
+};
+renderPP();
 
 /* layar pembuka + PWA */
 $("goBtn").onclick=()=>{beep(660,.08);$("splash").classList.add("out");setTimeout(()=>$("splash").remove(),600)};
