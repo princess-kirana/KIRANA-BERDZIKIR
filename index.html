@@ -60,6 +60,10 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2rem;te
 #undi{width:100%;margin-bottom:10px;background:var(--gb);color:#2b1d00;font-weight:700}
 .kopt{text-align:left;background:var(--card);color:var(--ink);padding:14px}.kopt:disabled{opacity:1;color:var(--ink)}
 .kopt.good{background:var(--ok);color:#06281b;font-weight:700}.kopt.bad{background:var(--warn);color:#2a0a00}
+.qtxt.blk{text-align:right}.ay{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tr{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:var(--mut);margin:4px 0}
+.lt{direction:ltr;text-align:left;font-family:system-ui,sans-serif;font-size:15px;font-style:italic;color:var(--gold);margin:4px 0;line-height:1.5}
+.lat{font-style:italic;color:var(--gold);text-align:center;line-height:1.5;margin:4px 0}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 .credit{text-align:center;color:var(--mut);font-size:.85rem;margin:22px 0 0}.credit b{color:var(--gold)}
 .wheelwrap{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
@@ -185,7 +189,8 @@ textarea{resize:vertical;min-height:52px}
 </div></div>
 <div class="ov" id="qOv"><div class="sheet" role="dialog" aria-modal="true">
   <p class="res-n" id="qName"></p><p class="ket" id="qArt"></p>
-  <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button></div>
+  <div class="fs"><button id="fMin" aria-label="Kecilkan tulisan">A−</button><button id="fPlus" aria-label="Besarkan tulisan">A+</button><button id="trBtn" hidden>Terjemah</button><button id="laBtn" hidden>Latin</button></div>
+  <p class="hint" id="trNote" hidden>Terjemah ringkas. Cocokkan dengan Al-Qur'an dan Terjemahnya (Kemenag).</p>
   <div class="qtxt" id="qTxt"></div>
   <div class="choices"><button class="yes" id="qDone">Selesai membaca</button><button class="chg" id="qClose">Tutup</button></div>
 </div></div>
@@ -202,6 +207,8 @@ textarea{resize:vertical;min-height:52px}
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
+<script src="terjemah.js"></script>
+<script src="latin.js"></script>
 <script>
 const DEFAULTS=[
 {n:"Surat Al-Ikhlas",c:10,a:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",t:"Katakanlah, Dialah Allah Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan. Tidak ada satu pun yang setara dengan-Nya.",k:"Surat pendek tentang keesaan Allah. Baca dengan tenang dan hadirkan hati."},
@@ -411,26 +418,47 @@ function surahList(box,metas){metas.forEach(m=>{
   b.children[1].textContent=m[1]+" ("+m[2]+")";b.children[2].textContent=has?m[3]+" ayat":"Segera";
   b.onclick=()=>openQ(m[0]);box.appendChild(b)})}
 surahList($("qList"),JM);surahList($("pList"),PM);
-$("qInfo").textContent=JM.filter(m=>TX[m[0]]).length+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul.";
+{const n=JM.filter(m=>TX[m[0]]).length;$("qInfo").textContent=n===JM.length?"Juz 30 lengkap: "+n+" surah siap dibaca.":n+" dari "+JM.length+" surah Juz 30 sudah tersedia. Surah lain menyusul."}
 $("pInfo").textContent=PM.filter(m=>TX[m[0]]).length+" dari "+PM.length+" surat pilihan sudah tersedia. Teks disiapkan bertahap.";
 function seg(ids,panes){ids.forEach((id,i)=>$(id).onclick=()=>ids.forEach((x,j)=>{$(x).setAttribute("aria-selected",i===j);$(panes[j]).hidden=i!==j}))}
 seg(["nJuz","nPil"],["pJuz","pPil"]);seg(["dHar","dPil"],["pHar","pDP"]);
+const TR=window.TERJEMAH||{};let showTr=store.get("kb_tr",true);
+function drawQ(){
+  const ay=TX[qcur].split("|"),tr=TR[qcur]?TR[qcur].split("|"):null,la=LA[qcur]?LA[qcur].split("|"):null,q=$("qTxt");
+  const sT=tr&&showTr,sL=la&&showLa;
+  $("trBtn").hidden=!tr;$("trBtn").textContent="Terjemah: "+(showTr?"tampil":"sembunyi");
+  $("laBtn").hidden=!la;$("laBtn").textContent="Latin: "+(showLa?"tampil":"sembunyi");
+  q.style.fontSize=qfs+"px";$("trNote").hidden=!sT;
+  if(sT||sL){
+    q.classList.add("blk");
+    q.innerHTML=ay.map((a,i)=>'<div class="ay"><div>'+a+' <span class="am">'+AD(i+1)+'</span></div>'+(sL?'<p class="lt"></p>':'')+(sT?'<p class="tr"></p>':'')+'</div>').join("");
+    if(sL)q.querySelectorAll(".lt").forEach((p,i)=>p.textContent=la[i]||"");
+    if(sT)q.querySelectorAll(".tr").forEach((p,i)=>p.textContent=(i+1)+". "+(tr[i]||""));
+  }else{
+    q.classList.remove("blk");
+    q.innerHTML=ay.map((a,i)=>a+' <span class="am">'+AD(i+1)+'</span>').join(" ");
+  }
+}
+const LA=window.LATIN||{};let showLa=store.get("kb_la",true);
+$("laBtn").onclick=()=>{showLa=!showLa;store.set("kb_la",showLa);drawQ()};
+$("trBtn").onclick=()=>{showTr=!showTr;store.set("kb_tr",showTr);drawQ()};
 function openQ(no){
   const m=ALLM.find(x=>x[0]===no);qcur=no;
   $("qName").textContent=m[0]+". "+m[1];$("qArt").textContent=m[2]+" · "+m[3]+" ayat";
-  $("qTxt").innerHTML=TX[no].split("|").map((a,i)=>a+' <span class="am">'+AD(i+1)+'</span>').join(" ");
-  $("qTxt").style.fontSize=qfs+"px";$("qOv").classList.add("on");
+  drawQ();$("qOv").classList.add("on");
 }
 const setF=d=>{qfs=Math.max(20,Math.min(48,qfs+d));store.set("kb_qfs",qfs);$("qTxt").style.fontSize=qfs+"px"};
 $("fMin").onclick=()=>setF(-3);$("fPlus").onclick=()=>setF(3);
 $("qClose").onclick=()=>$("qOv").classList.remove("on");
 $("qOv").onclick=e=>{if(e.target===$("qOv"))$("qOv").classList.remove("on")};
 $("qDone").onclick=()=>{const oldT=title(lvl());stats.done++;stats.total++;markDaily();stat();$("qOv").classList.remove("on");vib([60,40,60]);beep(990,.3);levelUp(oldT)};
-function renderDoa(list,box){list.forEach(d=>{
+function renderDoa(list,box,lat){list.forEach((d,i)=>{
   const el=document.createElement("details");el.className="doa";
-  el.innerHTML='<summary></summary><div class="ar"></div><p class="art"></p>';
-  el.children[0].textContent=d.n;el.children[1].textContent=d.a;el.children[2].textContent=d.t;box.appendChild(el)})}
-renderDoa(DOA,$("dList"));renderDoa(DP,$("eList"));
+  el.innerHTML='<summary></summary><div class="ar"></div><p class="lat"></p><p class="art"></p>';
+  el.children[0].textContent=d.n;el.children[1].textContent=d.a;
+  el.children[2].textContent=(lat&&lat[i])||"";el.children[2].hidden=!(lat&&lat[i]);
+  el.children[3].textContent=d.t;box.appendChild(el)})}
+renderDoa(DOA,$("dList"),window.DOA_LATIN);renderDoa(DP,$("eList"),window.DOA_PILIHAN_LATIN);
 $("undi").onclick=()=>{const i=Math.floor(Math.random()*DP.length),els=[...$("eList").children];els.forEach(e=>e.open=false);els[i].open=true;els[i].scrollIntoView({behavior:"smooth",block:"center"});beep(880,.2);vib(40);toast("Doa untukmu: "+DP[i].n.split(" (")[0])};
 
 /* catatan kirana */
@@ -459,7 +487,7 @@ $("nSave").onclick=()=>{
 renderNotes();
 
 /* sinkron GitHub */
-const KEYS=["kb_items2","kb_stats","kb_daily","kb_streak","kb_rem","kb_notes","kb_quiz","kb_theme","kb_qfs"];
+const KEYS=["kb_items2","kb_stats","kb_daily","kb_streak","kb_rem","kb_notes","kb_tr","kb_la","kb_quiz","kb_theme","kb_qfs"];
 const b64=s=>btoa(unescape(encodeURIComponent(s))),unb64=s=>decodeURIComponent(escape(atob(s.replace(/\s/g,""))));
 const syMsg=t=>$("syStat").textContent=t;
 function cfg(){const c={repo:$("syRepo").value.trim(),path:$("syPath").value.trim()||"kirana-data.json",token:$("syTok").value.trim()};store.set("kb_sync",c);return c}
